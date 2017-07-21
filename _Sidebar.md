@@ -1,0 +1,1 @@
+Installation or configuration Troubles? Check out the [Troubleshooting page](https://github.com/mollie/magento2/wiki/Troubleshooting) with the most common questions and answers.
