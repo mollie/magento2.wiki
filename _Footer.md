@@ -1,0 +1,1 @@
+The [Mollie Payments](https://www.mollie.com/nl/) extension is developed by [Magmodules](https://www.magmodules.eu/).
