@@ -28,9 +28,10 @@ Magento® 2 use the Composer to manage the module package and the library. Compo
 composer require mollie/magento2
 ```
   
- 4. When it’s finished you can clean the caches and deploy the content in your Magento® environment using the following command line;
+ 4. When it’s finished you can activate the extension, clean the caches and deploy the content in your Magento® environment using the following command line;
    
-   ```
+   ```   
+   php bin/magento module:enable Mollie_Payment
    php bin/magento setup:upgrade
    php bin/magento cache:clean
    ```
