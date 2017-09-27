@@ -5,7 +5,7 @@ There are 2 different methods to install the Magento® 2 extension.
 
 [1. Install the Mollie extension using Composer ](wiki/Installation-using-Composer)
 
-[2. Install the Mollie extension using the Magento® Marketplace (not yet available)](wiki/Installation-using-Marketplace)
+[2. Install the Mollie extension using the Magento® Marketplace ](wiki/Installation-using-Marketplace)
 
 Before you start up the installation process, we recommend that you make a backup of your webshop files, as well as the database.
 
