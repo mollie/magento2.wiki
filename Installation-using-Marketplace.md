@@ -1,3 +1,5 @@
+[Go the Mollie extension for Magento 2 on the Marketplace ](https://marketplace.magento.com/mollie-magento2.html)
+
 The Magento Marketplace, where Magento® 2 and third-party component Composer packages are stored, requires authentication. 
 
 To provide secure authentication, it's possibtle to generate a pair 32-¬¬character authentication token that you can use to access the right package. You generate, access, and can also delete or regenerate your keys using Magento® Marketplace.
