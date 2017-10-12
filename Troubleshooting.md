@@ -8,6 +8,10 @@ Whenever you experiencing some difficulties or troubles with the installation an
 
 **4. Check if there is any information in the logfile /var/log/mollie.log**
 
+**5. Check if you enabled the payment methods in the Magento configuration of the extension**
+
+**6. Check if you enabled the payment methods in your [Mollie Dashboard](https://www.mollie.com/dashboard/)**
+
 ***
 ### Questions and Answers on the Troubleshooting
 Below you can find the most common Questions with answers, whenever your question is still unanswered don't hesitate to send a message using the contact form on [www.magmodules.eu/contact](https://www.magmodules.eu/contact-us.html)
