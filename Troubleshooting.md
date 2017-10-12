@@ -28,3 +28,21 @@ A: In Magento® 2 the payment status "Pending_Payment" is invisible on the front
 
 A: If the selftest isn't successfully showing all the green checkmarks you should contact your hosting-company to make sure that your server meets the Mollie and Magento® 2 server requirements. 
 
+---
+
+**Q: Why there are no payment methods visible in front-end?**
+
+A: When you enabled and configured the extension but the payment methods aren't visible in the front-end please check the following things
+ 1. Check if the API Details are valid and activated using the Test API key button
+ 2. Check if the selftest is running successfully 
+ 3. Check if the order amount  min and/or max value is fulfilled*
+ 4. Check if your currency is EURO
+ 5. Check if you enabled the payment methods in the configuration of the extension
+ 6. Check if you enabled the payment methods in your [Mollie Dashboard](https://www.mollie.com/dashboard/)
+ 7. Flush your Magento Caches
+
+If the methods still don't show up, check if there is any information in the logfile /var/log/mollie.log to get a good sight on the reason why the payment methods aren't showing
+
+
+
+
