@@ -1,12 +1,20 @@
 Whenever you experiencing some difficulties or troubles with the installation and/or configuration of the Mollie Payment extension for Magento® 2 you can check the following points to make sure the configuration is right.
 
-**1. Perform a API Check using the API Test button in the configuration to check if the API Key is valid**
+**1. Perform a API Check**
 
-**2. Perform a Self Test using the Self Test button in the configuration to check if the server meets the requirements**
+Use the - Test API key - button to check if the API Key is valid. You can find the - Test API key - button in the configuration API Details section located in Stores > Configuration > Sales -> Payment methods -> Mollie.
+
+**2. Perform a Self Test**
+
+Use the - Run Self Test - button to check if your server meets the requirements. You can find the - Run Self Test - button in the configuration Debugging section located in in Stores > Configuration >Sales -> Payment methods -> Mollie.
+
+
 
 **3. Check if you enabled the payment methods in the Magento configuration of the extension**
 
 **4. Check if you enabled the payment methods in your [Mollie Dashboard](https://www.mollie.com/dashboard/)**
+
+The payment methods are disabled by default in your account so you firstly need to activate the payment methods that you want to implement in your [Mollie Dashboard](https://www.mollie.com/dashboard/).
 
 **5. Check if your currency is EURO**
 
@@ -42,7 +50,7 @@ A: If the selftest isn't successfully showing all the green checkmarks you shoul
 
 A: When you enabled and configured the extension but the payment methods aren't visible in the front-end please check the following things
  1. Check if the API Details are valid and activated using the Test API key button
- 2. Check if the selftest is running successfully 
+ 2. Check if the Selftest is running successfully 
  3. Check if the order amount  min and/or max value is fulfilled*
  4. Check if your currency is EURO
  5. Check if you enabled the payment methods in the configuration of the extension
