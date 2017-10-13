@@ -1,16 +1,20 @@
 Whenever you experiencing some difficulties or troubles with the installation and/or configuration of the Mollie Payment extension for Magento® 2 you can check the following points to make sure the configuration is right.
 
-**1. Check if your currency is EURO**
+**1. Perform a API Check using the API Test button in the configuration to check if the API Key is valid**
 
-**2. Check if the order amount  min and/or max value is fulfilled**
+**2. Perform a Self Test using the Self Test button in the configuration to check if the server meets the requirements**
 
-**3. Perform a self test in the configuration to check if the server meets the requirements**
+**3. Check if you enabled the payment methods in the Magento configuration of the extension**
 
-**4. Check if there is any information in the logfile /var/log/mollie.log**
+**4. Check if you enabled the payment methods in your [Mollie Dashboard](https://www.mollie.com/dashboard/)**
 
-**5. Check if you enabled the payment methods in the Magento configuration of the extension**
+**5. Check if your currency is EURO**
 
-**6. Check if you enabled the payment methods in your [Mollie Dashboard](https://www.mollie.com/dashboard/)**
+**6. Check if the order amount  min and/or max value is fulfilled**
+
+**7. Check if there is any information in the logfile /var/log/mollie.log**
+
+
 
 ***
 ### Questions and Answers on the Troubleshooting
