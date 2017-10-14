@@ -1,9 +1,9 @@
 To configure the Mollie Payment extension you can go to your Magento® 2 admin portal, 
-to ‘Stores’ > 
-‘Configuration’ > 
-‘Sales’ > 
-‘Payment Methods’ > 
-‘Mollie Payments’ > Select General.
+to ‘Stores’ » 
+‘Configuration’ »
+‘Sales’ »
+‘Payment Methods’ » 
+‘Mollie Payments’ » Select General.
 
 1. Set ‘Enabled’ to ‘Yes’
 
