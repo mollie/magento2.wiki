@@ -2,11 +2,11 @@ Whenever you experiencing some difficulties or troubles with the installation an
 
 **1. Perform a API Check**
 
-Use the - Test API key - button to check if the API Key is valid. You can find the - Test API key - button in the configuration API Details section located in Stores > Configuration > Sales -> Payment methods -> Mollie.
+Use the [Test API key] button to check if the API Key is valid. You can find the [Test API key] button in the configuration API Details section located in Stores » Configuration » Sales » Payment methods » Mollie.
 
 **2. Perform a Self Test**
 
-Use the - Run Self Test - button to check if your server meets the requirements. You can find the - Run Self Test - button in the configuration Debugging section located in in Stores > Configuration >Sales -> Payment methods -> Mollie.
+Use the [Run Self Test] button to check if your server meets the requirements. You can find the [Run Self Test] button in the configuration Debugging section located in in Stores » Configuration » Sales » Payment methods » Mollie.
 
 
 
