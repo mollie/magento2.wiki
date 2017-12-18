@@ -46,6 +46,12 @@ A: If the selftest isn't successfully showing all the green checkmarks you shoul
 
 ---
 
+**Q: My logfile shows "The webhook location is invalid", what to do?**
+
+A: This is because Mollie is unable to reach the Webhook of your webshop. The Webhook needs to be accessible from any location on the web. [Read More.](https://help.mollie.com/hc/en-us/articles/213470409-My-webhook-URL-is-invalid-or-not-working-What-is-the-problem-)
+
+---
+
 **Q: Why there are no payment methods visible in front-end?**
 
 A: When you enabled and configured the extension but the payment methods aren't visible in the front-end please check the following things
