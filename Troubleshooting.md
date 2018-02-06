@@ -22,7 +22,9 @@ The payment methods are disabled by default in your account so you firstly need 
 
 **7. Check if there is any information in the logfile /var/log/mollie.log**
 
+**8. Check if module output has been disabled** 
 
+Located in the core_config_data tabel under path "advanced/modules_disable_ouput/Mollie_Payment". This ability to disable module output has been removed from the Magento Admin since Magento 2.2. If you disabled module output from the Magento Admin in a previous release, you manually need to remove this line from the core_config_table. If you have installed the module on Magento 2.2 or higher, please check the <Magento_install_dir>/app/etc/config.php file, see [Magento DevDocs](http://devdocs.magento.com/guides/v2.2/config-guide/config/disable-module-output.html)
 
 ***
 ### Questions and Answers on the Troubleshooting
@@ -64,7 +66,6 @@ A: When you enabled and configured the extension but the payment methods aren't 
  7. Flush your Magento Caches
 
 If the methods still don't show up, check if there is any information in the logfile /var/log/mollie.log to get a good sight on the reason why the payment methods aren't showing
-
 
 
 
