@@ -68,4 +68,14 @@ A: When you enabled and configured the extension but the payment methods aren't 
 If the methods still don't show up, check if there is any information in the logfile /var/log/mollie.log to get a good sight on the reason why the payment methods aren't showing
 
 
+---
 
+**Q: I'm unable to install mollie 2 module due to memory limit, what to do?*
+
+A: The required setting for installing and upgrading is 2GB RAM. Referring to the Magento DevDocs:
+
+[Magento 2.2.x technology stack requirements](http://devdocs.magento.com/guides/v2.2/install-gde/system-requirements-tech.html).
+
+"Upgrading the Magento applications and extensions you obtain from Magento Marketplaces and other sources can require up to 2GB of RAM. If you are using a system with less than 2GB of RAM, we recommend you create a swap file; otherwise, your upgrade might fail."
+
+If you are not able to get this changed manually, you can contact your hosting-provider to set these requirements.
