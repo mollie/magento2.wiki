@@ -70,7 +70,7 @@ If the methods still don't show up, check if there is any information in the log
 
 ---
 
-**Q: I'm unable to install mollie 2 module due to memory limit, what to do?*
+**Q: I'm unable to install mollie 2 module due to memory limit, what to do?**
 
 A: The required setting for installing and upgrading is 2GB RAM. Referring to the Magento DevDocs:
 
