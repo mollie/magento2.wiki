@@ -12,7 +12,12 @@ There are 2 different methods to install the Magento® 2 extension.
 Before you start up the installation process, we recommend that you make a backup of your webshop files, as well as the database.
 
 ***
+**Learn more about:**
 
-[- Go to the Configuration Page](wiki/Configure-the-extension)
+* [How to configure the extension ](wiki/Configure-the-extension)
+* [How to use the Mollie PWA integration ](wiki/PWA-integration)
+* [How to update the extension through Composer ](wiki/Update-through-Composer)
+* [How to use the second chance email ](wiki/Using-The-Second-Chance-Email)
+* [The differences Payments API & Orders API ](wiki/Differences-Payments-API-&-Orders-API)
+* [Troubleshooting ](wiki/Troubleshooting)
 
-[- Go to the Troubleshooting Page](wiki/Troubleshooting)
