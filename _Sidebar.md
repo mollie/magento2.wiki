@@ -1,1 +1,24 @@
-Installation or configuration Troubles? Check out the [Troubleshooting page](https://github.com/mollie/magento2/wiki/Troubleshooting) with the most common questions and answers.
+![Mollie](https://www.mollie.nl/files/Mollie-Logo-Style-Small.png)
+
+* [HOME](/wiki/)
+
+## Installation & Update
+* [Install Mollie using Composer ](wiki/Installation-using-Composer)
+* [Update Mollie using Composer ](wiki/Update-through-Composer)
+* [Install Mollie using the Magento® Marketplace ](wiki/Installation-using-Marketplace)
+
+
+## Configuration
+* [Plugin Configuration ](wiki/Configure-the-extension)
+
+## PWA integration
+* [Using REST](REST-Integration)
+* [Using GraphQL](GraphQL-integration)
+
+## Functionalities
+* [How to use the second chance email ](wiki/Using-The-Second-Chance-Email)
+* [The differences Payments API & Orders API ](wiki/Differences-Payments-API-&-Orders-API)
+
+## Troubleshooting
+* [Troubleshooting ](wiki/Troubleshooting)
+
