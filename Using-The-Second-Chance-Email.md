@@ -1,4 +1,4 @@
-![mollie_2](https://user-images.githubusercontent.com/24823946/78336956-7e202e00-7590-11ea-9368-9750336e631c.jpg)
+![secondchance](https://user-images.githubusercontent.com/24823946/99963378-fd69a880-2d91-11eb-9f19-1bf2e6e89baa.jpg)
 
 With this feature, you make it possible to send an e-mail to customers with a failed or unfinished payment to give them a second chance on finishing the payment through the PaymentLink and revive their order.
 
