@@ -1,6 +1,6 @@
 ![Mollie](https://www.mollie.nl/files/Mollie-Logo-Style-Small.png)
 
-* [HOME](/wiki/)
+* [HOME](https://github.com/mollie/magento2/wiki)
 
 ## Installation & Update
 * [Install Mollie using Composer ](wiki/Installation-using-Composer)
