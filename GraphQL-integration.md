@@ -6,7 +6,7 @@ To create an order using GraphQL you normally should roughly follow these steps:
 - Add products
 - Select Shipping method
 - Get payment methods
-- Select a Payment method
+- Select Payment method
 - Place order
 
 When placing an order using Mollie the method should look like this (bold = changed/new):
@@ -14,7 +14,7 @@ When placing an order using Mollie the method should look like this (bold = chan
 - Add products
 - Select Shipping method
 - **Get payment methods** (and retrieve a list of available issuers)
-- Select a Payment method
+- Select Payment method
 - **Place order** (but add `mollie_payment_token` in your request)
 - **Start the mollie transaction** by calling `createMollieTransaction` (add the value of `mollie_payment_token` and `issuers` in your request)
 - This last step will return the checkout URL. You need to redirect your customer to this URL so the payment can be handled by Mollie.
@@ -23,13 +23,30 @@ The Mollie extension also allows you to retrieve the order details using the gen
 
 # Example request
 
-## Request the available issuers
+## Request the _available payment methods_ with issuers
 ```
 query {
   cart(cart_id: "{{cart_token}}") {
     available_payment_methods {
       code
       title
+      mollie_available_issuers {
+        name
+        code
+        image
+        svg
+      }
+    }
+  }
+}
+```
+
+## Request the available issuers _for the current cart_
+```
+query {
+  cart(cart_id: "{{cart_token}}") {
+    selected_payment_method {
+      code
     }
     mollie_available_issuers {
       name
