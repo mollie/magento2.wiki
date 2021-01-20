@@ -30,6 +30,9 @@ query {
     available_payment_methods {
       code
       title
+      mollie_meta {
+        image
+      }
       mollie_available_issuers {
         name
         code
@@ -47,6 +50,9 @@ query {
   cart(cart_id: "{{cart_token}}") {
     selected_payment_method {
       code
+      mollie_meta {
+        image
+      }
     }
     mollie_available_issuers {
       name
