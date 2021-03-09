@@ -17,6 +17,7 @@
 
 ## Functionalities
 * [How to use the second chance email ](wiki/Using-The-Second-Chance-Email)
+* [How to use voucher as Payment method ](wiki/Using-Voucher-as-Payment-method)
 * [The differences Payments API & Orders API ](wiki/Differences-Payments-API-&-Orders-API)
 
 ## Troubleshooting
