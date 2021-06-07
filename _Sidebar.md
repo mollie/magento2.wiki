@@ -16,7 +16,7 @@
 * [Using GraphQL](GraphQL-integration)
 
 ## Functionalities
-* [How to use the Payment Link to create an Admin payment ](wiki/Using-the-Payment-Link-to-create-an-Admin-payment)
+* [How to use the payment link to create an Admin payment ](wiki/Using-the-Payment-Link-to-create-an-Admin-payment)
 * [How to use the second chance email ](wiki/Using-The-Second-Chance-Email)
 * [How to use voucher as Payment method ](wiki/Using-Voucher-as-Payment-method)
 * [The differences Payments API & Orders API ](wiki/Differences-Payments-API-&-Orders-API)
