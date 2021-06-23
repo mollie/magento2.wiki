@@ -74,6 +74,24 @@ mutation PlaceMollieOrder {
 }
 ```
 
+## Retrieve the customer order
+
+When the customer finishes the transaction they will get returned back to the store. Depending on your settings (see `Configurtion -> Mollie -> Advanced -> PWA Storefront Integration -> Use custom return url?`) this URL contains the `order_hash` parameter. You can use this `order_hash` to retrieve the `CustomerOrder` data like this:
+
+```graphql
+type Query {
+    mollieCustomerOrder (
+        hash: "{{order_hash}}"
+    ) {
+        id
+        increment_id
+        created_at
+        grand_total
+        status
+    }
+}
+```
+
 ## Before version 1.26.0
 
 To create an order using GraphQL you normally should roughly follow these steps:
@@ -169,7 +187,7 @@ mutation {
 ```
 type Query {
     mollieCustomerOrder (
-        hash: "{{payment_token}}"
+        hash: "{{order_hash}}"
     ) {
         id
         increment_id
