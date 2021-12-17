@@ -19,7 +19,7 @@
 
 ## Functionalities
 
-*   [How the Mollie Webhook Communicates with your Magento store](https://github.com/mollie/magento2/wiki/Communication-between-your-webshop-and-Mollie)
+*   [How the Mollie Webhook Communicates with your Magento store](https://github.com/mollie/magento2/wiki/Webhook-Communication-between-your-Magento-webshop-and-Mollie)
 *   [How to use the payment link to create an Admin payment](wiki/Using-the-Payment-Link-to-create-an-Admin-payment)
 *   [How to use the second chance email](wiki/Using-The-Second-Chance-Email)
 *   [How to use voucher as Payment method](wiki/Using-Voucher-as-Payment-method)
