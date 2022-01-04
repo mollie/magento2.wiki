@@ -27,3 +27,4 @@ Here you can find information about how to integrate and configure the Mollie Pa
 ## Troubleshooting
 
 *   [Troubleshooting](wiki/Troubleshooting)
+*   [Fix: A higher matching version was found on packagist.org](https://github.com/mollie/magento2/wiki/Higher-matching-version-was-found-on-packagist.org)
