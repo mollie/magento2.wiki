@@ -74,6 +74,40 @@ mutation PlaceMollieOrder {
 }
 ```
 
+### Resetting the cart
+
+When the order gets placed, the cart is set to inactive. When the users get redirected back from the payment page to your webshop page, the payment can be in a canceled or expired state. In that case, it is possible to restore the cart:
+
+```graphql
+mutation {
+  mollieRestoreCart(input: {
+      cart_id: "{{cart_token}}"
+  }) {
+    cart
+  }
+}
+```
+
+### Extra: Retrieving available payment methods
+
+**Warning: This is not intended to be used in the checkout**
+
+In some cases, you want to retrieve the available payment methods from Mollie, to show them in your footer, for example. You can use this endpoint to retrieve them depending on the current currency:
+
+```graphql
+query { 
+ molliePaymentMethods(input:{amount:20, currency:"EUR"}) {
+   methods {
+     code
+     image
+     name
+   }
+ }
+}
+```
+
+The amount and currency parameters are optional, but if you have a multicurrency setup, you must provide the currency for the current view, as payment methods may vary depending on the currency.
+
 ## Retrieve the customer order
 
 When the customer finishes the transaction they will get returned back to the store. Depending on your settings (see `Configurtion -> Mollie -> Advanced -> PWA Storefront Integration -> Use custom return url?`) this URL contains the `order_hash` parameter. You can use this `order_hash` to retrieve the `CustomerOrder` data like this:
