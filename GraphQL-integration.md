@@ -110,7 +110,7 @@ The amount and currency parameters are optional, but if you have a multicurrency
 
 ## Retrieve the customer order
 
-When the customer finishes the transaction they will get returned back to the store. Depending on your settings (see `Configurtion -> Mollie -> Advanced -> PWA Storefront Integration -> Use custom return url?`) this URL contains the `order_hash` parameter. You can use this `order_hash` to retrieve the `CustomerOrder` data like this:
+When the customer finishes the transaction they will get returned back to the store. Depending on your settings (see `Configuration -> Mollie -> Advanced -> PWA Storefront Integration -> Use custom return URL?`) this URL contains the `order_hash` parameter. You can use this `order_hash` to retrieve the `CustomerOrder` data like this:
 
 ```graphql
 type Query {
