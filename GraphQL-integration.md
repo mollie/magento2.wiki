@@ -69,10 +69,58 @@ mutation PlaceMollieOrder {
     order {
       mollie_redirect_url
       mollie_payment_token
+      // ...
     }
   }
 }
 ```
+
+### Redirection after placing the order
+
+The above mutation will create an order, but when the customer finishes the transaction, they will be redirected to the default Magento success page. Mollie offers 2 ways of setting a custom URL: static or dynamic.
+
+Static setting the URL can be done by navigating in the backend to Stores -> Configuration -> Mollie -> Advanced -> PWA Storefront Integration and set `Use custom return URL?` to Yes. In the field that appears you can set a fixed URL where the user will get redirected after the transaction.
+
+You can also set the return URL using GraphQL. You can do this by adding the `mollie_return_url` attribute to the `PlaceOrder` mutation input like so:
+
+```graphql
+mutation PlaceMollieOrder {
+  placeOrder(input: {
+      cart_id: "{{cart_token}}"
+      mollie_return_url: "https://example.com/transaction/mollie/process?order_id={{order_id}}&payment_token={{payment_token}}"
+  }) {
+    order {
+      mollie_redirect_url
+      mollie_payment_token
+      // ...
+    }
+  }
+}
+```
+
+Both URLs can be set at the same time, but the URL provided in the GraphQL request takes precedence over the URL from the configuration.
+
+Please note that it is recommended that you check the transaction when the customer is returned from Mollie. See the next chapter for this.
+
+### Process transaction
+
+When the user is redirected from Mollie back to your processing page (see [Redirection after placing the order](#redirection-after-placing-the-order)), it is possible that the order status isn't updated yet by the webhook. For this reason, it is recommended to trigger this process, which also resets the cart for the user when required, for example when the transaction was canceled. 
+
+```
+mutation {
+  mollieProcessTransaction(input: {
+      payment_token: "{{payment_token}}"
+  }) {
+    paymentStatus // SUCCESS, FAILED, etc.
+    cart {
+      // ...
+    }
+  }
+}
+```
+
+For all available statuses see this enum:
+https://github.com/mollie/magento2/blob/master/etc/schema.graphqls#L93
 
 ### Resetting the cart
 
@@ -110,7 +158,7 @@ The amount and currency parameters are optional, but if you have a multicurrency
 
 ## Retrieve the customer order
 
-When the customer finishes the transaction they will get returned back to the store. Depending on your settings (see `Configuration -> Mollie -> Advanced -> PWA Storefront Integration -> Use custom return URL?`) this URL contains the `order_hash` parameter. You can use this `order_hash` to retrieve the `CustomerOrder` data like this:
+When the customer finishes the transaction they will get returned back to the store. Depending on your settings (see `Configurtion -> Mollie -> Advanced -> PWA Storefront Integration -> Use custom return url?`) this URL contains the `order_hash` parameter. You can use this `order_hash` to retrieve the `CustomerOrder` data like this:
 
 ```graphql
 type Query {
