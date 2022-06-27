@@ -124,6 +124,8 @@ https://github.com/mollie/magento2/blob/master/etc/schema.graphqls#L93
 
 ### Resetting the cart
 
+**Note:** We recommend using the above-stated `mollieProcessTransaction` which is better suitable for this purpose.
+
 When the order gets placed, the cart is set to inactive. When the users get redirected back from the payment page to your webshop page, the payment can be in a canceled or expired state. In that case, it is possible to restore the cart:
 
 ```graphql
