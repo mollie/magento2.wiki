@@ -1,9 +1,9 @@
 When installing the Mollie Magento 2 extension, you might run into this error:
 
-```CLI
+```cli
 Higher matching version X.X.X of mollie/magento2 was found in public repository packagist.org
-than X.X.X in private https://repo.magento.com. The public package might've been taken over by a malicious entity,
-please investigate and update the package required to match the version from the private repository.
+than X.X.X in private https://repo.magento.com. Public package might've been taken over by a malicious entity,
+please investigate and update package requirement to match the version from the private repository.
 ```
 
 # Why is this happening?
@@ -21,7 +21,18 @@ Because of the lengthy review process of the Magento Marketplace, it can occur t
 
 # How to solve this?
 
-There are two ways to solve this problem:
+There are a few ways to solve this problem.
+
+## Exclude Mollie (recommended)
+
+The easiest way is to exclude Mollie from the check:
+
+```json
+"repo.magento.com": {
+    "url": "https://repo.magento.com/",
+    "exclude": ["mollie/*"]
+}
+```
 
 ## Match the repo.magento.com version (not recommended)
 
@@ -31,7 +42,7 @@ Open your `composer.json` and find the `mollie/magento2` entry. Change the requi
 
 Open your `composer.json`, and remove the `repo.magento.com` entry from the `repositories` attribute. Install the Mollie Magento 2 extension using this Composer:
 
-```CLI
+```cli
 composer require mollie/magento2
 ```
 
