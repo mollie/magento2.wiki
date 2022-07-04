@@ -1,3 +1,5 @@
+> For frontend purposes, we recommend that you use the [GraphQL integration](GraphQL-integration), which is more fleshed out. 
+
 To integrate the Mollie extension with a PWA using REST, we added 2 endpoints to the normal Magento 2 checkout flow. 
 
 This is a normal flow:
@@ -51,3 +53,23 @@ This page will handle the payment and redirect your user back to your webshop. B
 
 You can enter one under 
 `Stores -> Configuration -> Sales -> Payment Methods -> Mollie -> General -> Use custom redirect url?`.
+
+## Retrieving the guest order
+
+After the order is placed, you can retrieve its details. You can do this by using the value of the `{{order_hash}}`, which gets appended to your custom URL:
+
+```
+GET /V1/mollie/get-order/<hash-value>
+```
+
+## Retrieving recurring orders
+
+To retrieve a list of recurring orders, you can use this endpoint:
+
+```
+GET /V1/mollie/orders/recurring
+```
+
+This endpoint uses the `SearchCriteriaInteface` so you can filter and sort however you like. 
+
+**Note:** For this endpoint you need backend authentication, which differs from the other endpoints in this document.
