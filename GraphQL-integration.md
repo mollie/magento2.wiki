@@ -1,15 +1,33 @@
 GraphQL allows you to query data from an external system in the format your application requires. 
 This allows you to build a complete custom frontend for your Magento store, but still manage all products, categories, orders, etc. within Magento. The implementation of Mollie allows you to place an order within Magento using one of the Mollie payment methods.
 
-In version `1.26.0` the GraphQL implementation has changed so that it complies with the regular Magento flow. The original flow still works but is deprecated so it's recommended that you use the new flow.
+## Default checkout steps
+
+When building a headless front for a webshop, most of the time you need to go through these steps to invoke a successful payment throug Mollie
+
+1. [Retrieve the payment methods](#retrieve-the-available-payment-methods). This allows you to retrieve specific Mollie data, like the available issuers and the image for the payment method.
+2. [Get customer input](#set-the-payment-method). The customer needs to pick a payment method, but it is also possible that
+3. [Call the Place Order](#placing-the-order) mutation.
+4. [Check the payment status](#redirection-after-placing-the-order). Depending on the result you might need to redirect the user to the hosted checkout page.
+
+## Before you begin
+
+Make sure you have completed these steps:
+
+- Install the [Mollie Magento2 extension](https://github.com/mollie/magento2).
+- Installed & enabled the extension within Magento.
+- Entered your API key in Magento (Stores -> Configuration -> Mollie -> General).
+- Successfully checked the API keys.
+
+## GraphQL queries and mutations
 
 ### Retrieve the available payment methods
 
-This is the regular Magento GraphQL query, but enhanced with Mollie specific attributes:
+This is the [regular Magento GraphQL cart query](https://devdocs.magento.com/guides/v2.4/graphql/queries/cart.html), but enhanced with Mollie specific attributes:
 
 ```graphql
-query {
-  cart(cart_id: "{{cart_token}}") {
+query($cartId: String!) {
+  cart(cart_id: $cartId) {
     available_payment_methods {
       code
       title
@@ -29,14 +47,18 @@ query {
 
 In here, the `mollie_meta` and `mollie_available_issuers` attributes are added.
 
+**Variables**
+- $cartId: Your reference to the cart of the shopper.
+
 ### Set the payment method
 
 When setting the payment method on the cart, you can add the issuer that the user has selected in your frontend:
 
+(We recommend using GrahpQL variables like `$cartId` for the `code` and `mollie_selected_issuer` fields, but for clarity we've used hard coded values here)
 ```graphql
-mutation {
+mutation($cartId: String!) {
   setPaymentMethodOnCart(input: {
-      cart_id: "{{cart_token}}"
+      cart_id: $cartId
       payment_method: {
           code: "mollie_methods_ideal"
           mollie_selected_issuer: "ideal_ABNANL2A"
@@ -57,14 +79,19 @@ mutation {
 }
 ```
 
+This mutation has the field `mollie_selected_issuer` added.
+
+**Variables**
+- $cartId: Your reference to the cart of the shopper.
+
 ### Placing the order
 
 When placing the order you can request the `mollie_redirect_url`. This is where you need to redirect your customer after placing the order to finish the transaction. After finishing the transaction the user is redirected back to the Magento store, or the URL configured in the advanced settings.
 
 ```graphql
-mutation PlaceMollieOrder {
+mutation PlaceMollieOrder($cartId: String!) {
   placeOrder(input: {
-      cart_id: "{{cart_token}}"
+      cart_id: $cartId
   }) {
     order {
       mollie_redirect_url
@@ -75,6 +102,9 @@ mutation PlaceMollieOrder {
 }
 ```
 
+**Variables**
+- $cartId: Your reference to the cart of the shopper.
+
 ### Redirection after placing the order
 
 The above mutation will create an order, but when the customer finishes the transaction, they will be redirected to the default Magento success page. Mollie offers 2 ways of setting a custom URL: static or dynamic.
@@ -83,10 +113,12 @@ Static setting the URL can be done by navigating in the backend to Stores -> Con
 
 You can also set the return URL using GraphQL. You can do this by adding the `mollie_return_url` attribute to the `PlaceOrder` mutation input like so:
 
+(depend on your situation the `mollie_return_url` can be static or dynamic. If this is dynamic we recommend that you use a variable for this)
+
 ```graphql
-mutation PlaceMollieOrder {
+mutation PlaceMollieOrder($cartId: String!) {
   placeOrder(input: {
-      cart_id: "{{cart_token}}"
+      cart_id: $cartId
       mollie_return_url: "https://example.com/transaction/mollie/process?order_id={{order_id}}&payment_token={{payment_token}}"
   }) {
     order {
@@ -102,14 +134,17 @@ Both URLs can be set at the same time, but the URL provided in the GraphQL reque
 
 Please note that it is recommended that you check the transaction when the customer is returned from Mollie. See the next chapter for this.
 
+**Variables**
+- $cartId: Your reference to the cart of the shopper.
+
 ### Process transaction
 
 When the user is redirected from Mollie back to your processing page (see [Redirection after placing the order](#redirection-after-placing-the-order)), it is possible that the order status isn't updated yet by the webhook. For this reason, it is recommended to trigger this process, which also resets the cart for the user when required, for example when the transaction was canceled. 
 
 ```
-mutation {
+mutation($paymentToken: String!) {
   mollieProcessTransaction(input: {
-      payment_token: "{{payment_token}}"
+      payment_token: $paymentToken
   }) {
     paymentStatus // SUCCESS, FAILED, etc.
     cart {
@@ -122,6 +157,9 @@ mutation {
 For all available statuses see this enum:
 https://github.com/mollie/magento2/blob/master/etc/schema.graphqls#L93
 
+**Variables**
+- $paymentToken: The token provided by the previous step (see [Redirection after placing the order](#redirection-after-placing-the-order))
+
 ### Resetting the cart
 
 **Note:** We recommend using the above-stated `mollieProcessTransaction` which is better suitable for this purpose.
@@ -129,14 +167,17 @@ https://github.com/mollie/magento2/blob/master/etc/schema.graphqls#L93
 When the order gets placed, the cart is set to inactive. When the users get redirected back from the payment page to your webshop page, the payment can be in a canceled or expired state. In that case, it is possible to restore the cart:
 
 ```graphql
-mutation {
+mutation($cartId: String!) {
   mollieRestoreCart(input: {
-      cart_id: "{{cart_token}}"
+      cart_id: $cartId
   }) {
     cart
   }
 }
 ```
+
+**Variables**
+- $cartId: Your reference to the cart of the shopper.
 
 ### Extra: Retrieving available payment methods
 
@@ -145,8 +186,8 @@ mutation {
 In some cases, you want to retrieve the available payment methods from Mollie, to show them in your footer, for example. You can use this endpoint to retrieve them depending on the current currency:
 
 ```graphql
-query { 
- molliePaymentMethods(input:{amount:20, currency:"EUR"}) {
+query($amount: Float!, $currency: String!) { 
+ molliePaymentMethods(input:{amount:$amount, currency:$currency}) {
    methods {
      code
      image
@@ -158,14 +199,18 @@ query {
 
 The amount and currency parameters are optional, but if you have a multicurrency setup, you must provide the currency for the current view, as payment methods may vary depending on the currency.
 
+**Variables**
+- $amount: The total amount of the current cart. For example: `20.00`.
+- $currency: The currency currently active. For example: `EUR`.
+
 ## Retrieve the customer order
 
 When the customer finishes the transaction they will get returned back to the store. Depending on your settings (see `Configurtion -> Mollie -> Advanced -> PWA Storefront Integration -> Use custom return url?`) this URL contains the `order_hash` parameter. You can use this `order_hash` to retrieve the `CustomerOrder` data like this:
 
 ```graphql
-type Query {
+query($orderHash: String!) {
     mollieCustomerOrder (
-        hash: "{{order_hash}}"
+        hash: $orderHash
     ) {
         id
         increment_id
@@ -175,6 +220,9 @@ type Query {
     }
 }
 ```
+
+**Variables**
+- $orderHash: The string provided in the URL.
 
 ## Before version 1.26.0
 
@@ -198,12 +246,12 @@ When placing an order using Mollie the method should look like this (bold = chan
 
 The Mollie extension also allows you to retrieve the order details using the generated payment token.
 
-# Example request
+# Example requests
 
 ## Request the _available payment methods_ with issuers
-```
-query {
-  cart(cart_id: "{{cart_token}}") {
+```graphql
+query($cartId: String!) {
+  cart(cart_id: $cartId) {
     available_payment_methods {
       code
       title
@@ -221,10 +269,13 @@ query {
 }
 ```
 
+**Variables**
+- $cartId: Your reference to the cart of the shopper.
+
 ## Request the available issuers _for the current cart_
-```
-query {
-  cart(cart_id: "{{cart_token}}") {
+```graphql
+query($cartId: String!) {
+  cart(cart_id: $cartId) {
     selected_payment_method {
       code
       mollie_meta {
@@ -241,11 +292,14 @@ query {
 }
 ```
 
+**Variables**
+- $cartId: Your reference to the cart of the shopper.
+
 ## Place order request
-```
-mutation {
+```graphql
+mutation($cartId: String!) {
   placeOrder(input: {
-      cart_id: "{{cart_token}}"
+      cart_id: $cartId
   }) {
     order {
       order_id
@@ -255,23 +309,30 @@ mutation {
 }
 ```
 
+**Variables**
+- $cartId: Your reference to the cart of the shopper.
+
 ## Create Mollie Transaction request
 ```
-mutation {
+mutation($paymentToken: String!, $issuer: String) {
   createMollieTransaction(input: {
-      payment_token: "{{payment_token}}"
-      issuer: "{{issuer}}"
+      payment_token: $paymentToken
+      issuer: $issuer
   }) {
     checkout_url
   }
 }
 ```
 
+**Variables**
+- $paymentToken: The token provided by the previous step (see [Redirection after placing the order](#redirection-after-placing-the-order))
+- $issuer: The code of the issuer selected by the shopper.
+
 ## Retrieve the customer order
 ```
-type Query {
+type Query($orderHash: String!) {
     mollieCustomerOrder (
-        hash: "{{order_hash}}"
+        hash: $orderHash
     ) {
         id
         increment_id
@@ -281,3 +342,6 @@ type Query {
     }
 }
 ```
+
+**Variables**
+- $orderHash: The string provided in the URL.
