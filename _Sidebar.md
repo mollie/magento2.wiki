@@ -4,13 +4,13 @@
 
 ## Installation & Update
 
-*   [Install Mollie using Composer](wiki/Installation-using-Composer)
-*   [Update Mollie using Composer](wiki/Update-through-Composer)
-*   [Install Mollie using the Magento® Marketplace](wiki/Installation-using-Marketplace)
+*   [Install Mollie using Composer](Installation-using-Composer)
+*   [Update Mollie using Composer](Update-through-Composer)
+*   [Install Mollie using the Magento® Marketplace](Installation-using-Marketplace)
 
 ## Configuration
 
-*   [Plugin Configuration](wiki/Configure-the-extension)
+*   [Plugin Configuration](Configure-the-extension)
 
 ## PWA integration
 
