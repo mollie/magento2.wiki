@@ -1,6 +1,27 @@
 GraphQL allows you to query data from an external system in the format your application requires. 
 This allows you to build a complete custom frontend for your Magento store, but still manage all products, categories, orders, etc. within Magento. The implementation of Mollie allows you to place an order within Magento using one of the Mollie payment methods.
 
+# Table of Contents
+1. [Default checkout steps](#default-checkout-steps)
+2. [Before you begin](#before-you-begin)
+3. [GraphQL queries and mutations](#graphql-queries-and-mutations)
+   1. [Retrieve the available payment methods](#retrieve-the-available-payment-methods)
+   2. [Set the payment method](#set-the-payment-method)
+   3. [Retrieving the Payment Fee totals](#retrieving-the-payment-fee-totals)
+   4. [Placing the order](#placing-the-order)
+   5. [Redirection after placing the order](#redirection-after-placing-the-order)
+   6. [Process transaction](#process-transaction)
+   7. [Resetting the cart](#resetting-the-cart)
+   8. [Extra: Retrieving available payment methods](#extra-retrieving-available-payment-methods)
+4. [Retrieve the customer order](#retrieve-the-customer-order)
+5. [Before version 1.26.0](#before-version-1260)
+6. [Example requests](#example-requests)
+   1. [Request the available payment methods with issuers](#request-the-available-payment-methods-with-issuers)
+   2. [Request the available issuers for the current cart](#request-the-available-issuers-for-the-current-cart)
+   3. [Place order request](#place-order-request)
+   4. [Create Mollie Transaction request](#create-mollie-transaction-request)
+   5. [Retrieve the customer order](#retrieve-the-customer-order-1)
+
 ## Default checkout steps
 
 When building a headless front for a webshop, most of the time you need to go through these steps to invoke a successful payment throug Mollie
@@ -84,6 +105,40 @@ This mutation has the field `mollie_selected_issuer` added.
 **Variables**
 - $cartId: Your reference to the cart of the shopper.
 
+### Retrieving the Payment Fee totals
+
+When retrieving the cart you can also retrieve the applied payment fee. The amount will only be filled when a payment is set and that payment method has a payment fee activated.
+
+```graphql
+query {
+    cart(cart_id: $cartId) {
+        prices {
+            mollie_payment_fee {
+                fee {
+                    value
+                    currency
+                }
+                base_fee {
+                    value
+                    currency
+                }
+                fee_tax {
+                    value
+                    currency
+                }
+                base_fee_tax {
+                    value
+                    currency
+                }
+            }
+        }
+    }
+}
+```
+
+**Variables**
+- $cartId: Your reference to the cart of the shopper.
+
 ### Placing the order
 
 When placing the order you can request the `mollie_redirect_url`. This is where you need to redirect your customer after placing the order to finish the transaction. After finishing the transaction the user is redirected back to the Magento store, or the URL configured in the advanced settings.
@@ -139,7 +194,7 @@ Please note that it is recommended that you check the transaction when the custo
 
 ### Process transaction
 
-When the user is redirected from Mollie back to your processing page (see [Redirection after placing the order](#redirection-after-placing-the-order)), it is possible that the order status isn't updated yet by the webhook. For this reason, it is recommended to trigger this process, which also resets the cart for the user when required, for example when the transaction was canceled. 
+When the user is redirected from Mollie back to your processing page (see [Redirection after placing the order](#redirection-after-placing-the-order)), it is possible that the order status isn't updated yet by the webhook. For this reason, it is recommended to trigger this process, which also resets the cart for the user when required, for example, when the transaction was canceled. You can use `redirect_to_success_page` and `redirect_to_cart` to know where to redirect the user.
 
 ```
 mutation($paymentToken: String!) {
@@ -147,6 +202,8 @@ mutation($paymentToken: String!) {
       payment_token: $paymentToken
   }) {
     paymentStatus // SUCCESS, FAILED, etc.
+    redirect_to_cart // True of false, always the opposite of redirect_to_success_page
+    redirect_to_success_page // True of false, always the opposite of redirect_to_cart
     cart {
       // ...
     }
