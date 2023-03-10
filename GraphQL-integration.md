@@ -260,13 +260,28 @@ query($amount: Float!, $currency: String!) {
 
 The amount and currency parameters are optional, but if you have a multicurrency setup, you must provide the currency for the current view, as payment methods may vary depending on the currency.
 
+*Tip*: Use GET requests to retrieve the methods. This way, the result will be cached.
+
 **Variables**
 - $amount: The total amount of the current cart. For example: `20.00`.
 - $currency: The currency currently active. For example: `EUR`.
 
 ## Extra: Working with Mollie Components
 
-If you want to let customers enter their credit card data in your checkout, you must implement Mollie Components. This is a set of Javascript APIs you need to implement in your PWA. More information on implementing this can be [found here](https://docs.mollie.com/components/overview). 
+If you want to let customers enter their credit card data in your checkout, you must implement Mollie Components. This is a set of Javascript APIs you need to implement in your PWA. More information on implementing this can be [found here](https://docs.mollie.com/components/overview).
+
+To initialize the javascript part for Mollie Components, you need the profile id. You can set this manually in your code, but you can also fetch this from the Magento configuration:
+
+```graphql
+query {
+    storeConfig {
+        mollie {
+            profile_id
+            live_mode
+        }
+    }
+}
+```
 
 You need to do an extra step to integrate this with the Magento 2 GraphQL APIs. When a user has entered their Credit Card data, you can then retrieve a token with this call ([Source](https://docs.mollie.com/components/overview#add-a-submit-event-listener-to-your-form)):
 
