@@ -41,12 +41,3 @@ composer require mollie/magento2
    php bin/magento setup:static-content:deploy
    ```
    After the installation. Go to your Magento® admin portal, to ‘Stores’ > ‘Configuration’ > ‘Sales’ > ‘Payment Methods’ > ‘Mollie Payments’. Select ‘General’. 
-   
-## Requirements
-
-This extension requires the [Mollie API client for PHP.](https://github.com/mollie/mollie-api-php) 
-
-Run the following command in your Magento 2 root:
-```
-composer require mollie/mollie-api-php
-```
