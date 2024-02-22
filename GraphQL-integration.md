@@ -63,12 +63,19 @@ query($cartId: String!) {
         image
         svg
       }
+      mollie_available_terminals {
+        id
+        brand
+        model
+        serialNumber
+        description
+      }
     }
   }
 }
 ```
 
-In here, the `mollie_meta` and `mollie_available_issuers` attributes are added.
+In here, the `mollie_meta`, `mollie_available_issuers` and `mollie_available_terminals` attributes are added.
 
 **Variables**
 - $cartId: Your reference to the cart of the shopper.
