@@ -62,7 +62,7 @@ After the order is placed, you can retrieve its details. You can do this by usin
 GET /V1/mollie/get-order/<hash-value>
 ```
 
-## Meta
+## Payment Method Meta
 
 A few payment methods like iDeal, KBC and Point Of Sale have extra information available which can be shown to the end-user in the checkout. For iDeal and KBC these are issuers, for Point Of Sale this are the available terminals.
 
