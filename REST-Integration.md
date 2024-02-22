@@ -54,6 +54,23 @@ This page will handle the payment and redirect your user back to your webshop. B
 You can enter one under 
 `Stores -> Configuration -> Sales -> Payment Methods -> Mollie -> General -> Use custom redirect url?`.
 
+## Handling payment links
+
+When a manual order is created in the backend, it is possible to select Mollie Payment Link as payment method. This method adds a link in the order confirmation email where the customer can click on to pay the order. This link opens a page in the webshop. Some setups with a headless frontend want to implement a custom page for this step. That can be done by setting `Stores -> Configuration -> Mollie -> Advanced -> PWA Storefront Integration -> Use custom payment link url?` to `yes`. The URL then provided will receive an `{{order}}` variable. This variable can be used to do a API call to retrieve the link to finish the payment.
+
+```
+GET {{url}}/rest/V1/mollie/get-payment-link-redirect/{{order}}
+```
+
+The response will be an array with 2 variables:
+
+```
+{
+  "already_paid": "false",
+  "redirect_url": "https://www.example.com"
+}
+```
+
 ## Retrieving the guest order
 
 After the order is placed, you can retrieve its details. You can do this by using the value of the `{{order_hash}}`, which gets appended to your custom URL:
