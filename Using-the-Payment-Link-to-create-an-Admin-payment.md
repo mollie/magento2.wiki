@@ -30,3 +30,7 @@ With this feature, you make it possible to create a Payment link on order creati
 
 You can also set an expiration time for the order before the order will be canceled. It is not possible to use Klarna Slice it or Klarna Pay later as a method when your expiry date is more than 28 days unless another maximum is agreed between the merchant and Klarna.
 
+# When is the payment created in the Mollie dashboard?
+
+Normally, whenever an order is placed with a Mollie payment method, the transaction is created in the Mollie dashboard. However, with the payment link method this isn’t the case. This creation step is postponed until the customer clicks on the payment link. Then the transaction is created, and a transaction ID is assigned.
+
