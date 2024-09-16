@@ -54,6 +54,16 @@ This page will handle the payment and redirect your user back to your webshop. B
 You can enter one under 
 `Stores -> Configuration -> Sales -> Payment Methods -> Mollie -> General -> Use custom redirect url?`.
 
+## Resetting the cart
+
+In some cases, you might want to reset the cart to active. For example, when a Point Of Sale transaction fails, you can use this endpoint to reset the cart and try again.
+
+```
+POST /V1/mollie/reset-cart/:payment-token
+```
+
+The payment token is the same as the one received from the [Create a payment token](#create-a-payment-token) step.
+
 ## Retrieving the guest order
 
 After the order is placed, you can retrieve its details. You can do this by using the value of the `{{order_hash}}`, which gets appended to your custom URL:
