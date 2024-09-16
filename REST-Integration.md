@@ -62,7 +62,7 @@ In some cases, you might want to reset the cart to active. For example, when a P
 POST /V1/mollie/reset-cart/:payment-token
 ```
 
-The payment token is the same as the one received from the [Create a payment token](#create-a-payment-token) step.
+The payment token is the same as the one received from the [Create a payment token](#create-a-payment-token) step. After calling this endpoint you should call the [start transaction](#start-transaction) endpoint again to retrieve a new redirect url.
 
 ## Retrieving the guest order
 
