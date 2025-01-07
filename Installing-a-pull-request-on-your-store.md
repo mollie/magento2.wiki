@@ -28,13 +28,13 @@ Update your composer.json by adding the patch. Please note that the `extra` key 
 The URL of the patch is the same as when opening the issue in your browser, but with `.patch` added to the URL. For example, when you try to install this Pull Request:
 
 ```
-https://github.com/mollie/magento2/pull/<PULL_REQUEST_NUMER>
+https://github.com/mollie/magento2/pull/<PULL_REQUEST_NUMBER>
 ```
 
 The URL will become:
 
 ```
-https://github.com/mollie/magento2/pull/<PULL_REQUEST_NUMER>.patch
+https://github.com/mollie/magento2/pull/<PULL_REQUEST_NUMBER>.patch
 ```
 
 How your `composer.json` should look like:
@@ -43,7 +43,7 @@ How your `composer.json` should look like:
   "extra": {
     "patches": {
       "mollie/magento2": {
-        "Name of the issue": "https://github.com/mollie/magento2/pull/<PRID>.patch"
+        "Name of the issue": "https://github.com/mollie/magento2/pull/<PULL_REQUEST_NUMBER>.patch"
       }
     }
   }
