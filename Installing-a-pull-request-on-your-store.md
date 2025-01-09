@@ -37,17 +37,22 @@ The URL will become:
 https://github.com/mollie/magento2/pull/<PULL_REQUEST_NUMBER>.patch
 ```
 
+Download this file to your computer and place it in the `patches` folder. If it does not exist, you need to create this folder manually. You can rename the file to add more clarity if required.
+
 How your `composer.json` should look like:
 
 ```json
   "extra": {
     "patches": {
       "mollie/magento2": {
-        "Name of the issue": "https://github.com/mollie/magento2/pull/<PULL_REQUEST_NUMBER>.patch"
+        "Name of the issue": "patches/<PRID>.patch"
       }
     }
   }
 ```
+
+> [!WARNING]
+> It is possible to enter the full URL in your `composer.json`, which is often used. This introduces a security risk, as the patch will be downloaded on each deploy. If the patch gets edited later on, you might retrieve malicious code without being aware.
 
 ## Step 4
 Run `composer update mollie/magento2`. You should see a message that looks like this:
