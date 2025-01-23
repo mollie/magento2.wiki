@@ -69,3 +69,10 @@ If the methods still don't show up, check if there is any information in the log
 
 
 ---
+
+## Q: Unable to get lock for order XXX
+
+A: When an order gets updated, Mollie sends a webhook to your webshop. Also, the customer returns from the payment screen to the webshop. To prevent race conditions, we lock the order so it doesn't get updated simultaneously. When processing an order takes long; for example, when ERP software is connected, this error might occur. To fix this issue, you can enable the option under `Stores -> Configuration -> Mollie -> Advanced -> Triggers & Languages -> Process transactions` in the queue to `yes`. The customer will not see a change, but a side effect may be that orders get processed a few minutes later than normal. 
+
+> [!NOTE]
+> Please make sure you have webhooks running. They are required for Magento to function properly, but for queues they are even more essential.
