@@ -87,7 +87,7 @@ When troubleshooting issues where behavior differs between a clean Magento insta
    * Keep the Mollie module (or the module you are testing) active.
 
 1. **Disable Non-Magento and Hyvä Modules**
-   * `php bin/magento module:disable $(php bin/magento module:status |grep -vE 'Magento|Mollie|HyvaList|None|^$')`
+   * `php bin/magento module:disable $(php bin/magento module:status |grep -vE 'Magento|Mollie|Hyva|List|None|^$')`
    * Disable all third-party (non-Magento) modules.
    * Confirm that only core Magento modules and the module under test are enabled.
 
