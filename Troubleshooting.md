@@ -30,31 +30,32 @@ Located in the core_config_data tabel under path "advanced/modules_disable_ouput
 ### Questions and Answers on the Troubleshooting
 Below you can find the most common Questions with answers, whenever your question is still unanswered don't hesitate to send a message using the contact form on [www.magmodules.eu/contact](https://www.magmodules.eu/contact-us.html)
 ***
-**Q: My logfile says "API Invalid", what to do?**
+
+## Q: My logfile says "API Invalid", what to do?
 
 A: Whenever your Logfile says "API Key Invalid" you need to double check if you copied and pasted the right API codes from your Mollie Dashboard. After you checked and changed this make sure that you flush your Caches as some settings are cached which results the same error in your logfile. 
 
 ---
 
-**Q: Why is the Payment Status is Still "Open" After a Banktransfer payment?**
+## Q: Why is the Payment Status is Still "Open" After a Banktransfer payment?
 
 A: In Magento® 2 the payment status "Pending_Payment" is invisible on the front-end by default. You can solve this by creating and assign a new payment status and set it to "visible".
 
 ---
 
-**Q: The Selftest shows a red cross, what's next?**
+## Q: The Selftest shows a red cross, what's next?
 
 A: If the selftest isn't successfully showing all the green checkmarks you should contact your hosting-company to make sure that your server meets the Mollie and Magento® 2 server requirements. 
 
 ---
 
-**Q: My logfile shows "The webhook location is invalid", what to do?**
+## Q: My logfile shows "The webhook location is invalid", what to do?
 
 A: This is because Mollie is unable to reach the Webhook of your webshop. The Webhook needs to be accessible from any location on the web. [Read More.](https://help.mollie.com/hc/en-us/articles/213470409-My-webhook-URL-is-invalid-or-not-working-What-is-the-problem-)
 
 ---
 
-**Q: Why there are no payment methods visible in front-end?**
+## Q: Why there are no payment methods visible in front-end?
 
 A: When you enabled and configured the extension but the payment methods aren't visible in the front-end please check the following things
  1. Check if the API Details are valid and activated using the Test API key button
