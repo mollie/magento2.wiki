@@ -77,3 +77,62 @@ A: When an order gets updated, Mollie sends a webhook to your webshop. Also, the
 
 > [!NOTE]
 > Please make sure you have cronjobs running. They are required for Magento to function properly, but for queues they are even more essential.
+
+---
+## Q: I have Hyvä installed, but I can't uninstall Mollie
+
+When installing Hyvä, Mollie also gets automatically installed. This is because the `hyva-themes/magento2-default-theme` requires `hyva-themes/magento2-theme-module`, which requires `hyva-themes/magento2-mollie-theme-bundle`, which then requires the different Mollie modules.
+
+To remove the hyva-themes/magento2-mollie-theme-bundle package and its dependencies in Magento, using the replace feature of Composer can help you effectively handle this. Composer’s replace feature allows you to tell Composer to replace a package with another or to effectively remove it from the system. Here’s how to do this:
+
+**Step-by-Step Guide:**
+
+1. Understand the Context:
+   The hyva-themes/magento2-mollie-theme-bundle package includes several dependencies. If you no longer need or want this package, you can tell Composer to remove it and avoid installing its dependencies.
+2. Locate Your Composer File:
+   Open the composer.json file of your Magento project. This file manages your PHP dependencies and their configurations.
+3. Use the replace Feature:
+   To prevent the installation of the `hyva-themes/magento2-mollie-theme-bundle` package, you can add a replace section to your composer.json. 
+   This tells Composer to ignore the hyva-themes/magento2-mollie-theme-bundle package and its dependencies.
+   Example of how to add the replace section:
+
+```
+{
+    "replace": {
+        "hyva-themes/magento2-mollie-theme-bundle": "*"
+    }
+}
+```
+
+**Here’s what happens:**
+
+* The replace section will “replace” the hyva-themes/magento2-mollie-theme-bundle package with a wildcard (*), meaning Composer will not attempt to install or manage it.
+* You can use this if you don’t want to delete the composer.json entry but wish to stop Composer from trying to install this package.
+
+**Remove the Package (if already installed):**
+If the `hyva-themes/magento2-mollie-theme-bundle` package is already installed and you want to remove it, run the following command:
+
+```
+composer remove hyva-themes/magento2-mollie-theme-bundle
+```
+
+This will remove the package from your composer.json file and also uninstall it.
+
+**Update Composer:**
+
+After making changes to your composer.json, run:
+```
+composer update
+```
+
+This will update your dependencies according to the new configuration in composer.json.
+
+**Verify the Removal:**
+
+After the update, you can verify that the package has been removed successfully by checking your vendor directory and ensuring that the `hyva-themes/magento2-mollie-theme-bundle` package no longer exists. You can also check your `composer.lock` file to ensure the package is no longer listed.
+
+**Why Use the replace Feature?**
+
+* It allows you to prevent further installations of the hyva-themes/magento2-mollie-theme-bundle package.
+* It lets you keep your composer.json intact (in case you want to restore the package later).
+* It ensures Composer won’t consider it when resolving dependencies, effectively “removing” the package.
