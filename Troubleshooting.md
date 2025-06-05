@@ -43,6 +43,18 @@ A: In Magento® 2 the payment status "Pending_Payment" is invisible on the front
 
 ---
 
+## Q: I cannot get Apple Pay Direct to work
+
+A: Make sure that `https://yourdomain.co.uk/.well-known/apple-developer-merchantid-domain-association` is accessible to external parties (e.g. no basic auth, no rewrites/redirects) and it's identical to `https://mollie.com/.well-known/apple-developer-merchantid-domain-association`.
+
+---
+
+## Q: Status updates don't seem to reach my shop/the Magento® order status doesn't update
+
+A: Make sure that `https://yourdomain.co.uk/mollie/checkout/webhook/` is accessible to Mollie's servers (e.g. no basic auth, no rewrites/redirects).
+
+---
+
 ## Q: The Selftest shows a red cross, what's next?
 
 A: If the selftest isn't successfully showing all the green checkmarks you should contact your hosting-company to make sure that your server meets the Mollie and Magento® 2 server requirements. 
