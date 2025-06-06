@@ -49,6 +49,12 @@ A: Make sure that `https://yourdomain.co.uk/.well-known/apple-developer-merchant
 
 ---
 
+## Q: I get an `Validation URL is not on the white list.` error when testing Apple Pay
+
+A: Apple Pay Direct unfortunately is not available in test mode. You'll need to switch to live mode and try again, making sure you use the same domain name you also use for production.
+
+---
+
 ## Q: Status updates don't seem to reach my shop/the Magento® order status doesn't update
 
 A: Make sure that `https://yourdomain.co.uk/mollie/checkout/webhook/` is accessible to Mollie's servers (e.g. no basic auth, no rewrites/redirects).
