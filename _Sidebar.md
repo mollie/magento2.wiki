@@ -7,7 +7,6 @@
 *   [Install Mollie using Composer](Installation-using-Composer)
 *   [Update Mollie using Composer](Update-through-Composer)
 *   [Install Mollie using the Magento® Marketplace](Installation-using-Marketplace)
-
 *   [Installing a pull request on your store](Installing-a-pull-request-on-your-store)
 
 ## Configuration
