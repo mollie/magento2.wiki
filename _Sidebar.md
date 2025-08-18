@@ -30,5 +30,5 @@
 ## Troubleshooting
 
 *   [Troubleshooting](wiki/Troubleshooting)
-*   [Identifying Module Conflicts](wiki/Identifying-Module-Conflicts)
+*   [Identifying Module Conflicts](Identifying-Module-Conflicts)
 *   [Fix: A higher matching version was found on packagist.org](https://github.com/mollie/magento2/wiki/Higher-matching-version-was-found-on-packagist.org)
