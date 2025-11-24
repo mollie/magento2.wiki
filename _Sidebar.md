@@ -31,3 +31,4 @@
 *   [Troubleshooting](Troubleshooting)
 *   [Identifying Module Conflicts](Identifying-Module-Conflicts)
 *   [Fix: A higher matching version was found on packagist.org](Higher-matching-version-was-found-on-packagist.org)
+*   [Returning the stock when the customer abandons the payment](Returning-the-stock-when-the-customer-abandons-the-payment)
