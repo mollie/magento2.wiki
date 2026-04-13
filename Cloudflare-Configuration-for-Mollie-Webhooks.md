@@ -1,5 +1,3 @@
-# Cloudflare Configuration for Mollie Webhooks
-
 ## The Problem
 
 Cloudflare's security features — WAF Managed Rules, Bot Fight Mode, Super Bot Fight Mode, and custom firewall rules — can block incoming webhook requests from Mollie. When this happens, Mollie cannot notify your Magento 2 store about payment status changes, which means orders get stuck in a "pending" state and subscription renewals fail silently.
