@@ -135,3 +135,8 @@ A 403 almost always points to Bot Fight Mode or a WAF Managed Rule. Confirm that
 
 **Mollie IP addresses changed**
 Re-run the curl command from Step 1 and update the IP list in your WAF custom rule expression if you chose the IP-restricted variant.
+
+
+---
+
+Still having issues or questions? Submit a support request via https://www.magmodules.eu/support and we’ll help you out.
