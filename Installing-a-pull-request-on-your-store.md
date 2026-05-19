@@ -2,8 +2,6 @@ When you're experiencing a bug that already has an open Pull Request (PR), you m
 
 Applying a patch isn't difficult, but it involves a few steps. Follow this guide to get started.
 
-Installing a patch isn't very difficult, but it requires a few steps.
-
 ## Step 1:
 Identify the correct Pull Request. You can find an overview here: https://github.com/mollie/magento2/pulls
 
