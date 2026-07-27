@@ -1,3 +1,6 @@
+> ⚠️ **These docs are for version 2 of the Mollie extension for Magento® 2.**
+> Are you using version 3? Then we recommend reading [Module Conflicts](https://github.com/mollie/magento2/blob/master/docs/en/TROUBLESHOOTING.md#module-conflicts) instead.
+
 
 When troubleshooting issues where behavior differs between a clean Magento installation and a customized site, it’s often caused by third-party modules. To systematically identify the conflicting module, follow these steps:
 

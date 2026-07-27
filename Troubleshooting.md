@@ -1,3 +1,6 @@
+> ⚠️ **These docs are for version 2 of the Mollie extension for Magento® 2.**
+> Are you using version 3? Then we recommend reading [Troubleshooting](https://github.com/mollie/magento2/blob/master/docs/en/TROUBLESHOOTING.md) instead.
+
 Whenever you experiencing some difficulties or troubles with the installation and/or configuration of the Mollie Payment extension for Magento® 2 you can check the following points to make sure the configuration is right.
 
 **1. Perform a API Check**

@@ -1,3 +1,6 @@
+> ⚠️ **These docs are for version 2 of the Mollie extension for Magento® 2.**
+> Are you using version 3? Then we recommend reading [GraphQL](https://github.com/mollie/magento2/blob/master/docs/en/HEADLESS.md#graphql) instead.
+
 GraphQL allows you to query data from an external system in the format your application requires. 
 This allows you to build a complete custom frontend for your Magento store, but still manage all products, categories, orders, etc. within Magento. The implementation of Mollie allows you to place an order within Magento using one of the Mollie payment methods.
 

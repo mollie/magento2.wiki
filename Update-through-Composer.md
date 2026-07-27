@@ -1,3 +1,6 @@
+> ⚠️ **These docs are for version 2 of the Mollie extension for Magento® 2.**
+> Are you using version 3? Then we recommend reading [Upgrading](https://github.com/mollie/magento2/blob/master/docs/en/UPGRADING.md) instead.
+
 You can use the composer to update the Magento® 2 Mollie Payment extension package and the library.
 Below the 4 steps to update the Magento® 2 extension by Composer:
    

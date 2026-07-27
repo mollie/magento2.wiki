@@ -1,3 +1,6 @@
+> ⚠️ **These docs are for version 2 of the Mollie extension for Magento® 2.**
+> Are you using version 3? Then we recommend reading [the version 3 documentation](https://github.com/mollie/magento2/blob/master/docs/en/README.md) instead.
+
 Welcome to the Wiki page of the Mollie Magento® 2.x extension.
 Here you can find information about how to integrate and configure the Mollie Payment extension into your Magento® store.
 

@@ -1,3 +1,6 @@
+> ⚠️ **These docs are for version 2 of the Mollie extension for Magento® 2.**
+> Are you using version 3? Then we recommend reading [REST API](https://github.com/mollie/magento2/blob/master/docs/en/HEADLESS.md#rest-api) instead.
+
 > For frontend purposes, we recommend that you use the [GraphQL integration](GraphQL-integration), which is more fleshed out. 
 
 To integrate the Mollie extension with a PWA using REST, we added 2 endpoints to the normal Magento 2 checkout flow. 

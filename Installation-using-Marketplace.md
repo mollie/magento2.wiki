@@ -1,3 +1,6 @@
+> ⚠️ **These docs are for version 2 of the Mollie extension for Magento® 2.**
+> Are you using version 3? Then we recommend reading [Installation via Magento Marketplace](https://github.com/mollie/magento2/blob/master/docs/en/INSTALLATION.md#installation-via-magento-marketplace) instead.
+
 [Go the Mollie extension for Magento 2 on the Marketplace ](https://marketplace.magento.com/mollie-magento2.html)
 
 The Magento Marketplace, where Magento® 2 and third-party component Composer packages are stored, requires authentication. 

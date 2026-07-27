@@ -1,3 +1,6 @@
+> ⚠️ **These docs are for version 2 of the Mollie extension for Magento® 2.**
+> Are you using version 3? Then we recommend reading [Orders API Removal](https://github.com/mollie/magento2/blob/master/docs/en/UPGRADING.md#orders-api-removal) instead.
+
 The Orders API allows you to create “Orders” which is an addition on "Payment". An order contains the personal information of a customer (e.g. address) as well the product information of this order. When an order is made, a corresponding payment will be created automatically.
 
 ### What methods require Orders API

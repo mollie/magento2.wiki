@@ -1,3 +1,6 @@
+> ⚠️ **These docs are for version 2 of the Mollie extension for Magento® 2.**
+> Are you using version 3? Then we recommend reading [Failed Payment Handling](https://github.com/mollie/magento2/blob/master/docs/en/ORDER_MANAGEMENT.md#failed-payment-handling) instead.
+
 This scenario can occur frequently: a customer adds a product to the cart, selects a payment method, clicks *Place Order*, and is redirected to the hosted payment page. For some reason, they then decide to stop the payment. Maybe they chose the wrong payment method, or they do not have enough funds in their account.
 
 Instead of clicking the *Cancel* option at the payment provider, they use the *browser Back* button to go back to the checkout page.

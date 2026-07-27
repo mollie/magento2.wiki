@@ -1,3 +1,6 @@
+> ⚠️ **These docs are for version 2 of the Mollie extension for Magento® 2.**
+> Are you using version 3? Then we recommend reading [Payment Link / Admin Payment](https://github.com/mollie/magento2/blob/master/docs/en/PAYMENT_LINK.md) instead.
+
 ## Enable and Configure the Payment Link / Admin Payment
 This method can be configured as any other payment method by navigating to Configuration, Mollie, Payment methods.
 Enable the payment method "Payment Link / Admin Payment" to make the configuration visible.

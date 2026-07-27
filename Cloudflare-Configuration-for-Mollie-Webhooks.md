@@ -1,3 +1,6 @@
+> ⚠️ **These docs are for version 2 of the Mollie extension for Magento® 2.**
+> Are you using version 3? Then we recommend reading [Cloudflare Configuration](https://github.com/mollie/magento2/blob/master/docs/en/TROUBLESHOOTING.md#cloudflare-configuration) instead.
+
 ## The Problem
 
 Cloudflare's security features — WAF Managed Rules, Bot Fight Mode, Super Bot Fight Mode, and custom firewall rules — can block incoming webhook requests from Mollie. When this happens, Mollie cannot notify your Magento 2 store about payment status changes, which means orders get stuck in a "pending" state and subscription renewals fail silently.

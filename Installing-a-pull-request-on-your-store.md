@@ -1,3 +1,6 @@
+> ⚠️ **These docs are for version 2 of the Mollie extension for Magento® 2.**
+> Are you using version 3? Then we recommend reading [Install a Pull Request](https://github.com/mollie/magento2/blob/master/docs/en/INSTALLATION.md#install-a-pull-request) instead.
+
 When you're experiencing a bug that already has an open Pull Request (PR), you may want to apply the patch before an official release. Additionally, we may sometimes ask you to test a patch to confirm if a fix works in your specific setup.
 
 Applying a patch isn't difficult, but it involves a few steps. Follow this guide to get started.

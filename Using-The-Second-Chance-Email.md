@@ -1,3 +1,6 @@
+> ⚠️ **These docs are for version 2 of the Mollie extension for Magento® 2.**
+> Are you using version 3? Then we recommend reading [Second Chance Email](https://github.com/mollie/magento2/blob/master/docs/en/SECOND_CHANCE_EMAIL.md) instead.
+
 
 ***
 Send an e-mail to customers with a failed or unfinished payment to give them a second chance on finishing the payment through the PaymentLink and revive their order. You can either send these payment reminders manually or activate the e-mail fully automated.

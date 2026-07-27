@@ -1,3 +1,6 @@
+> ⚠️ **These docs are for version 2 of the Mollie extension for Magento® 2.**
+> Are you using version 3? Then we recommend reading [Voucher](https://github.com/mollie/magento2/blob/master/docs/en/PAYMENT_METHODS.md#voucher) instead.
+
 A Voucher mostly used as an employee benefit and can be used to purchase ecological goods and services. Given by employers to employees, eco vouchers benefit from favorable social security and tax treatment, provided that a number of conditions are met.
 
 In order to use vouchers as a payment method, you should have a contract with the owner of the brand(s) you want to accept. For example, with Sodexo Belgium for Lunch Pass. Once you have a contract, you can activate the brand via the Mollie Dashboard. Enter your contract ID and enable the brand(s) of the brand owner(s) you want to provide. From the moment it's activated in Mollie, you can enable it in the Magento configuration.

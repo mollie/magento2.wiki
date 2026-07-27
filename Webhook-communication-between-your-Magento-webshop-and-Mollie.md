@@ -1,3 +1,6 @@
+> ⚠️ **These docs are for version 2 of the Mollie extension for Magento® 2.**
+> Are you using version 3? Then we recommend reading [Webhooks not being received](https://github.com/mollie/magento2/blob/master/docs/en/TROUBLESHOOTING.md#webhooks-not-being-received) instead.
+
 When you are developing on a webshop, you want to test if the Mollie payment methods are working correctly before deploying to your production environment. But when placing an order in this environment you may encounter the "The webhook URL is invalid because it is unreachable from Mollie's point of view" message.
 
 ## **Why is this happening?**

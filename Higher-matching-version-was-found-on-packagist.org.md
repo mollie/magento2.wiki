@@ -1,3 +1,6 @@
+> ⚠️ **These docs are for version 2 of the Mollie extension for Magento® 2.**
+> Are you using version 3? Then we recommend reading [Composer Reports a Higher Version on Packagist](https://github.com/mollie/magento2/blob/master/docs/en/INSTALLATION.md#composer-reports-a-higher-version-on-packagist) instead.
+
 When installing the Mollie Magento 2 extension, you might run into this error:
 
 ```cli

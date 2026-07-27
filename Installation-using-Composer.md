@@ -1,3 +1,6 @@
+> ⚠️ **These docs are for version 2 of the Mollie extension for Magento® 2.**
+> Are you using version 3? Then we recommend reading [Installation via Composer](https://github.com/mollie/magento2/blob/master/docs/en/INSTALLATION.md#installation-via-composer) instead.
+
 Magento® 2 use the Composer to manage the module package and the library. Composer is a dependency manager for PHP. Composer declare the libraries your project depends on and it will manage (install/update) them for you.
 
 ## Check Composer Status
